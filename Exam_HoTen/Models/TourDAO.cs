@@ -4,7 +4,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 
-namespace Exam_HoTen.Models
+namespace Exam02_DangNgocThanh.Models
 {
     public class TourDAO : DataProvider
     {
@@ -25,6 +25,30 @@ namespace Exam_HoTen.Models
                     Dongia = int.Parse(rd["dongia"].ToString()),
                     MDD = int.Parse(rd["mdd"].ToString()),
                     Hinh = rd["hinh"].ToString()
+                }; 
+                ds.Add(tour);
+            }
+            return ds;
+        }
+
+        public List<Tour> getAllWithDiaDiem()
+        {
+            List<Tour> ds = new List<Tour>();
+            SqlConnection conn = getConnection();
+            conn.Open();
+            SqlCommand cmd = new SqlCommand("select t.*, d.tendiadiem from Tour t join DiaDiem d on t.mdd = d.mdd", conn);
+            SqlDataReader rd = cmd.ExecuteReader();
+            while (rd.Read())
+            {
+                Tour tour = new Tour {
+                    MaTour = int.Parse(rd["matour"].ToString()),
+                    TenTour = rd["tentour"].ToString(),
+                    ChuongTrinh = rd["chuongtrinh"].ToString(),
+                    SoNgay = int.Parse(rd["songay"].ToString()),
+                    Dongia = int.Parse(rd["dongia"].ToString()),
+                    MDD = int.Parse(rd["mdd"].ToString()),
+                    Hinh = rd["hinh"].ToString(),
+                    TenDiaDiem = rd["tendiadiem"].ToString()
                 }; 
                 ds.Add(tour);
             }
@@ -93,7 +117,7 @@ namespace Exam_HoTen.Models
                 cmd.Parameters.AddWithValue("@songay", item.SoNgay);
                 return cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return 0;
             }

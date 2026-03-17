@@ -5,7 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 
-namespace Exam_HoTen.Models
+namespace Exam02_DangNgocThanh.Models
 {
     public class DataProvider
     {

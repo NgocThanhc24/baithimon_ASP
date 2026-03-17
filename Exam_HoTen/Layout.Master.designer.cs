@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Exam_HoTen
+namespace Exam02_DangNgocThanh
 {
 
 

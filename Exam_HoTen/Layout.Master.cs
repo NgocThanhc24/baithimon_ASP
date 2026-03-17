@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace Exam_HoTen
+namespace Exam02_DangNgocThanh
 {
     public partial class Layout : System.Web.UI.MasterPage
     {

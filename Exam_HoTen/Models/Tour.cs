@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace Exam_HoTen.Models
+namespace Exam02_DangNgocThanh.Models
 {
     public class Tour
     {
@@ -13,6 +13,7 @@ namespace Exam_HoTen.Models
         public int SoNgay { get; set; }
         public int Dongia { get; set; }
         public int MDD { get; set; }
-        public string Hinh { get; set; }               
+        public string Hinh { get; set; }
+        public string TenDiaDiem { get; set; }  
     }
 }

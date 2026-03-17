@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.Security;
 using System.Web.SessionState;
 
-namespace Exam_HoTen
+namespace Exam02_DangNgocThanh
 {
     public class Global : System.Web.HttpApplication
     {
